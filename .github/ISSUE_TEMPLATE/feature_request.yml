@@ -1,0 +1,64 @@
+name: "💡 Feature Request"
+description: "Proponer una mejora o funcionalidad para AURORA MUSIC."
+title: "[Sugerencia]: "
+labels: ["enhancement", "beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las buenas ideas empiezan describiendo el **problema**, no la solución.
+        Gracias por dedicarle tiempo.
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Descripción de la propuesta"
+      description: "Qué te gustaría que hiciera AURORA MUSIC."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problema que resuelve"
+      description: "Qué dificultad o limitación actual tiene."
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "Beneficio esperado"
+      description: "Para quién y de qué manera mejora la experiencia."
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: "Ejemplo de uso"
+      description: "Describe una situación concreta paso a paso."
+      value: |
+        1. ...
+        2. ...
+        3. ...
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área relacionada"
+      options:
+        - "Interfaz / diseño"
+        - "Reproducción"
+        - "Biblioteca"
+        - "Rendimiento"
+        - "Compatibilidad"
+        - "Otra"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Información adicional"
+      description: "Capturas, enlaces a issues relacionados, alternativas que has probado."
