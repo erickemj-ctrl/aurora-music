@@ -1,0 +1,21 @@
+AURORA MUSIC — Licencia de software propietario
+
+Copyright (c) 2026 AURORA MUSIC. Todos los derechos reservados.
+
+1. Este repositorio de infraestructura (documentación, sitio web, plantillas y
+   scripts) se entrega como material de soporte del proyecto AURORA MUSIC.
+
+2. Queda prohibida la distribución, sublicencia o venta de este material sin
+   autorización expresa del propietario del proyecto.
+
+3. El código fuente de la aplicación AURORA MUSIC NO se incluye en este
+   repositorio y está cubierto por una licencia propietaria independiente.
+
+4. Los APK distribuidos en GitHub Releases son software de prueba (beta)
+   destinado exclusivamente a testers autorizados.
+
+NOTA: Si el sitio web y la documentación se publican en un repositorio PÚBLICO,
+debe añadirse una nota visible en el README indicando que el material del sitio es
+contenido público del proyecto. Evaluar con el propietario si se desea una licencia
+más permisiva (por ejemplo MIT o CC BY 4.0) únicamente para `website/` y `docs/`.
+No se cambia ninguna licencia sin autorización.

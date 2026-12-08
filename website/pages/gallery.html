@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería — AURORA MUSIC</title>
+  <meta name="description" content="Capturas de pantalla reales de AURORA MUSIC.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" aria-hidden="true"><span>AURORA MUSIC</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#caracteristicas">Características</a>
+        <a href="gallery.html" aria-current="page">Galería</a>
+        <a href="beta.html">Programa Beta</a>
+        <a href="downloads.html">Descargas</a>
+        <a href="changelog.html">Versiones</a>
+        <a href="support.html">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Galería</span>
+          <h2>Capturas de pantalla</h2>
+          <p>
+            Este espacio muestra exclusivamente capturas reales de versiones publicadas.
+            Haz clic en una imagen para verla ampliada (también con el teclado: <code>Enter</code>
+            y <code>Esc</code>).
+          </p>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <p class="note" style="margin-top:30px">
+          <strong>Contenido pendiente:</strong> todavía no hay capturas reales de una
+          versión funcional de AURORA MUSIC. Los marcos indicados como
+          <em>captura pendiente</em> se rellenarán con imágenes de las betas publicadas.
+          No se usarán mockups haciéndolos pasar por capturas funcionales.
+        </p>
+
+        <p style="margin-top:30px">
+          <a class="btn btn-ghost" href="downloads.html">Ver descargas</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span data-year>2026</span> AURORA MUSIC · Todos los derechos reservados.</span>
+        <span>Última actualización: <span data-updated>—</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">✕</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/releases.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

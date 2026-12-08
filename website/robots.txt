@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erickemj-ctrl.github.io/aurora-music/sitemap.xml

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial de versiones — AURORA MUSIC</title>
+  <meta name="description" content="Historial de versiones beta de AURORA MUSIC: novedades, correcciones y problemas conocidos.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" aria-hidden="true"><span>AURORA MUSIC</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#caracteristicas">Características</a>
+        <a href="gallery.html">Galería</a>
+        <a href="beta.html">Programa Beta</a>
+        <a href="downloads.html">Descargas</a>
+        <a href="changelog.html" aria-current="page">Versiones</a>
+        <a href="support.html">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Historial</span>
+          <h2>Versión por versión</h2>
+          <p>
+            Registro público de las betas de AURORA MUSIC: número de versión, fecha,
+            novedades, errores corregidos y problemas conocidos.
+            La fuente de verdad es <code>CHANGELOG.md</code> y las notas de cada release.
+          </p>
+        </div>
+
+        <ul class="timeline" id="timeline"></ul>
+
+        <div class="section-head" style="margin-top:52px">
+          <span class="kicker">Convención</span>
+          <h2>Cómo numeramos las versiones</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Elemento</th><th>Formato</th><th>Ejemplo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Versión</td><td><code>X.Y.Z-beta.N</code></td><td><code>0.1.0-beta.1</code></td></tr>
+              <tr><td>Etiqueta Git</td><td><code>v</code> + versión</td><td><code>v0.1.0-beta.1</code></td></tr>
+              <tr><td>Compilación</td><td>Entero creciente</td><td>1, 2, 3…</td></tr>
+              <tr><td>Archivo APK</td><td><code>aurora-music-<versión>.apk</code></td><td><code>aurora-music-0.1.0-beta.1.apk</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:22px">
+          Los ejemplos ilustran la <strong>convención</strong>; no representan versiones
+          publicadas. El historial real se genera desde los releases de GitHub.
+        </p>
+
+        <p style="margin-top:30px">
+          <a class="btn btn-ghost" data-link="releasesUrl" href="#">Ver releases en GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span data-year>2026</span> AURORA MUSIC · Todos los derechos reservados.</span>
+        <span><a data-link="repoUrl" href="#">Repositorio en GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/releases.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

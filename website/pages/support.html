@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y soporte — AURORA MUSIC</title>
+  <meta name="description" content="Reporta errores, envía sugerencias y consulta las preguntas frecuentes de AURORA MUSIC.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" aria-hidden="true"><span>AURORA MUSIC</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#caracteristicas">Características</a>
+        <a href="gallery.html">Galería</a>
+        <a href="beta.html">Programa Beta</a>
+        <a href="downloads.html">Descargas</a>
+        <a href="changelog.html">Versiones</a>
+        <a href="support.html" aria-current="page">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Contacto y soporte</span>
+          <h2>Estamos para ayudarte</h2>
+          <p>Elige el canal adecuado. Todos son gratuitos y forman parte del proyecto oficial.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🐞</div>
+            <h3>Reportar un error</h3>
+            <p>Plantilla guiada con versión, dispositivo, pasos de reproducción y evidencias.</p>
+            <p style="margin-top:12px"><a data-link="issuesUrl" href="#">Crear un Bug Report</a></p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">💡</div>
+            <h3>Enviar una sugerencia</h3>
+            <p>Cuéntanos la mejora que te gustaría, qué problema resuelve y un ejemplo de uso.</p>
+            <p style="margin-top:12px"><a data-link="issuesUrl" href="#">Crear un Feature Request</a></p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">💬</div>
+            <h3>Opinión y preguntas</h3>
+            <p>Impresiones generales y dudas abiertas con la comunidad de testers.</p>
+            <p style="margin-top:12px"><a data-link="discussionsUrl" href="#">Abrir una discusión</a></p>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top:52px" id="faq">
+          <span class="kicker">FAQ</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <details class="faq">
+          <summary>¿Qué es exactamente la beta de AURORA MUSIC?</summary>
+          <p>Es una versión de pruebas de la aplicación que se instala en tu dispositivo
+             Android para detectar errores y mejorar el producto antes de su lanzamiento
+             definitivo. Puede fallar y no es la versión definitiva.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Cómo descargo la aplicación?</summary>
+          <p>Desde la sección <a href="downloads.html">Descargas</a> o directamente desde
+             <a data-link="releasesUrl" href="#">GitHub Releases</a>. Mientras no haya
+             ninguna versión publicada, no aparecerá ningún enlace de descarga activo.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Cómo sé que el APK no ha sido alterado?</summary>
+          <p>Cada publicación incluye su hash SHA-256. Calcula el hash del archivo
+             descargado y compáralo. Si no coinciden, no instales el archivo y repórtalo.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Android me advierte sobre instalar apps de origen desconocido</summary>
+          <p>Es la advertencia estándar del sistema cuando instalas un APK fuera de
+             Google Play. Aparece siempre. Procede solo si la descarga procede del enlace
+             oficial y el SHA-256 coincide.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Qué datos se piden para ser tester?</summary>
+          <p>Solo alias o nombre, correo de contacto, modelo de dispositivo y versión de
+             Android. No se piden documentos, teléfonos, direcciones ni datos de pago, y la
+             lista de participantes nunca se publica.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Puedo dejar la beta cuando quiera?</summary>
+          <p>Sí. Puedes desinstalar la aplicación en cualquier momento y pedir que se
+             eliminen tus datos de contacto del registro de testers.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Se puede publicar la APK en otros sitios?</summary>
+          <p>No. La única fuente oficial es GitHub Releases. Compartir el APK en otros
+             foros o canales puede suponer un riesgo de seguridad y dificulta la
+             verificación de integridad.</p>
+        </details>
+
+        <div class="alert" style="margin-top:34px">
+          <strong>Información de contacto:</strong> cuando se facilite un correo público
+          de soporte, aparecerá en esta sección. Mientras tanto, los canales oficiales
+          son los Issues y las Discusiones de GitHub del proyecto.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span data-year>2026</span> AURORA MUSIC · Todos los derechos reservados.</span>
+        <span><a data-link="issuesUrl" href="#">Reportar un error</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/releases.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
