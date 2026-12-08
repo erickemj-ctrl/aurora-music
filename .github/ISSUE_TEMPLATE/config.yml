@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📖 Guía para reportar errores"
+    url: "https://github.com/erickemj-ctrl/aurora-music/blob/main/docs/06_BUG_REPORTING_GUIDE.md"
+    about: "Cómo escribir un reporte útil antes de abrir un Issue."
+  - name: "📥 Descargas oficiales"
+    url: "https://github.com/erickemj-ctrl/aurora-music/releases"
+    about: "Única fuente oficial de APK de AURORA MUSIC."
+  - name: "💬 Preguntas y discusiones"
+    url: "https://github.com/erickemj-ctrl/aurora-music/discussions"
+    about: "Dudas generales y conversación con la comunidad de testers."
