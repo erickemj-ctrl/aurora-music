@@ -36,7 +36,10 @@ jobs:
           packages: "platform-tools"
 
       - name: Install SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: |
+          sdkmanager --list_installed 2>/dev/null | grep -i "android-3" || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools" || true
 
       - name: Unit tests (debug) with one retry
         # HotlistRepositoryTest tiene una carrera intermitente conocida

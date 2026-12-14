@@ -26,7 +26,7 @@ val hasReleaseSigning =
 
 android {
     namespace = "com.auroramusic.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.auroramusic.app"
