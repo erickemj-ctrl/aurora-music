@@ -1,7 +1,5 @@
 /* ============================================================
    AURORA MUSIC — Configuración del sitio
-   >>> ÚNICO ARCHIVO QUE HAY QUE RELLENAR ANTES DE PUBLICAR <<<
-   No incluir contraseñas, tokens ni datos privados en este archivo.
    ============================================================ */
 
 window.AURORA = (function () {
@@ -10,34 +8,39 @@ window.AURORA = (function () {
   var repoUrl = "https://github.com/" + owner + "/" + repo;
   var pagesUrl = "https://" + owner.toLowerCase() + ".github.io/" + repo + "/";
 
-  // Galería de capturas reales (verificadas en dispositivo, 2026-12-14).
+  // Base URL para imágenes: se adapta a pages/ o raíz.
+  var imgBase = (function () {
+    var p = window.location.pathname;
+    return p.indexOf("/pages/") >= 0 ? "../assets/images/" : "assets/images/";
+  })();
+
   window.AURORA_GALLERY = [
     {
-      src: "assets/images/screen-home.png",
+      src: imgBase + "screen-home.png",
       title: "Inicio",
       desc: "Hero dinámico con fondo aurora, canciones recientes, carrusel de álbumes y géneros.",
       caption: "Inicio — hero dinámico con fondo aurora"
     },
     {
-      src: "assets/images/screen-player.png",
+      src: imgBase + "screen-player.png",
       title: "Reproductor",
-      desc: "Full Player con carátula protagonista, VU-meter, controles completos y letra integrada.",
+      desc: "Full Player con carátula protagonista, VU-meter, controles y letra.",
       caption: "Reproductor — carátula, VU-meter y controles"
     },
     {
-      src: "assets/images/screen-library.png",
+      src: imgBase + "screen-library.png",
       title: "Biblioteca de Spotify",
-      desc: "Tiles compactos con carátulas, buscador y acceso a playlists, álbumes y artistas.",
+      desc: "Tiles compactos, buscador y acceso a playlists, álbumes y artistas.",
       caption: "Biblioteca de Spotify — tiles compactos"
     },
     {
-      src: "assets/images/screen-genres.png",
+      src: imgBase + "screen-genres.png",
       title: "Géneros y estados de ánimo",
-      desc: "Acceso rápido por género con tiles de colores estilo premium.",
+      desc: "Acceso rápido por género con tiles de colores premium.",
       caption: "Géneros — acceso rápido por estilo"
     },
     {
-      src: "assets/images/screen-settings.png",
+      src: imgBase + "screen-settings.png",
       title: "Ajustes",
       desc: "Configuración completa: apariencia, reproducción, Spotify y crossfade.",
       caption: "Ajustes — configuración completa"
@@ -56,8 +59,8 @@ window.AURORA = (function () {
     discussionsUrl: repoUrl + "/discussions",
     pagesUrl: pagesUrl,
     status: {
-      label: "Estado del proyecto: 0.1.0-beta.1 lista — publicación inminente",
-      kind: "pending"
+      label: "Estado del proyecto: 0.1.0-beta.1 publicada",
+      kind: "live"
     },
     android: "Android 11 (API 30) o superior",
     contact: null,
