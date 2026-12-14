@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo de ventana (P3.3: base plana aprobada #181C27 para que el
+         arranque en FLAT sea exacto desde el primer fotograma; en AMBIENT
+         la capa ambiental opaca lo sustituye en cuanto compone). El color
+         real de la app vive en el design system de Compose
+         (designsystem/Color.kt → AuroraPalette.FlatBase). -->
+    <color name="aurora_background">#181C27</color>
+</resources>

@@ -1,0 +1,65 @@
+name: Build and test
+
+# CI de la beta: tests unitarios + APKs debug/release.
+# En la CI no existe keystore.properties (secreto fuera del repo), asi que
+# la release se compila SIN firmar a proposito: valida R8/shrink en cada
+# cambio, que es justo donde la release se rompe en silencio. La APK
+# instalable de la beta se firma en local con la clave del proyecto y se
+# publica en Releases (ver README.md).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          log-option: advisory
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+
+      - name: Unit tests (debug) with one retry
+        # HotlistRepositoryTest tiene una carrera intermitente conocida
+        # (documentada en el README de la fase C26): un reintento separa
+        # el flake real de un fallo persistente sin silenciarlo.
+        shell: bash
+        run: |
+          for attempt in 1 2; do
+            if ./gradlew :app:testDebugUnitTest; then
+              exit 0
+            fi
+            echo "testDebugUnitTest failed (attempt $attempt); retrying once"
+          done
+          exit 1
+
+      - name: Assemble debug and release (release unsigned in CI)
+        run: ./gradlew :app:assembleDebug :app:assembleRelease
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurora-apks-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error

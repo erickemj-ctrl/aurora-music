@@ -1,0 +1,72 @@
+# =========================================================
+# AURORA MUSIC â€” Reglas para NO filtrar secretos ni binarios
+# =========================================================
+
+# --- Claves de firma Android (NUNCA subir) ---
+*.jks
+*.keystore
+keystore/
+*.pepk
+keystore.properties
+signing.properties
+*.p12
+*.pfx
+*.key
+*.pem
+*.crt
+
+# --- APK / AAB (se distribuyen SOLO vÃ­a GitHub Releases) ---
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+
+# --- Credenciales y secretos ---
+.env
+.env.*
+*.token
+secrets/
+credentials.json
+google-services.json
+local.properties
+
+# --- Cofres de llaves ---
+*.mpk
+*.bks
+
+# --- Dependencias y builds de la app (no pertenecen a este repo) ---
+node_modules/
+build/
+.gradle/
+__pycache__/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# --- Editores ---
+.vscode/
+.idea/
+
+# --- Paquetes de entrega (no versionar el ZIP dentro del repo) ---
+*.zip
+
+# --- Archivo temporal de QA local (no publicar en Pages) ---
+website/qa-test-subpage.html
+
+# --- Herramienta local de empaquetado (no forma parte del repositorio) ---
+zipbuilder.html
+
+# Backups historicos de desarrollo (no versionar)
+.fa*_backup/
+.fase*_backup/
+respaldo_*/
+
+# Carpetas duplicadas de infraestructura
+docs/docs/
+reports/reports/
+scripts/scripts/
+templates/templates/
+website/website/

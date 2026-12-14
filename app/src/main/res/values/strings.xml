@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aurora Music</string>
+    <!-- Textos provisionales de la pantalla de demostración (datos ficticios) -->
+    <string name="demo_badge">DEMO</string>
+    <string name="demo_section_recommended">Recomendados</string>
+    <string name="demo_section_now_playing">Reproduciendo ahora</string>
+    <string name="demo_footer">Datos ficticios · demostración visual · sin reproducción real</string>
+
+    <!-- FASE 3B: navegación inferior (dos destinos; Etapa B: cuatro) -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_hotlist">Hotlist</string>
+    <string name="nav_home_cd">Navegar a Inicio</string>
+    <string name="nav_search_cd">Navegar a Buscar</string>
+    <string name="nav_library_cd">Navegar a Biblioteca</string>
+    <string name="nav_hotlist_cd">Navegar a Hotlist</string>
+
+    <!-- Etapa B: pantalla Buscar (consulta propia, independiente de Biblioteca) -->
+    <string name="search_hint">Buscar canciones, álbumes o artistas</string>
+    <string name="search_no_results_title">Sin resultados</string>
+    <string name="search_no_results_body">Ninguna canción coincide con tu búsqueda.</string>
+
+    <!-- Etapa B: Hotlist inicial (selección personal; sin contenido todavía) -->
+    <string name="hotlist_empty_title">Tu Hotlist está vacía</string>
+    <string name="hotlist_spotify_title">Spotify</string>
+    <string name="hotlist_spotify_remove_cd">Eliminar de Hotlist de Spotify</string>
+    <string name="hotlist_empty_body">Aquí aparecerán las canciones de tu selección personal.</string>
+
+    <!-- W1: widget de pantalla de inicio (compacto) -->
+    <string name="widget_name">Aurora Music</string>
+    <string name="widget_description">Controla la reproducción actual</string>
+    <string name="widget_no_playback">Sin reproducción</string>
+    <string name="widget_play">Reproducir</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_next">Siguiente</string>
+    <string name="widget_previous">Anterior</string>
+    <string name="widget_small_label">AURORA MUSIC Pequeño</string>
+    <string name="widget_medium_label">AURORA MUSIC Mediano</string>
+    <string name="widget_large_label">AURORA MUSIC Grande</string>
+    <string name="widget_state_playing">REPRODUCIENDO</string>
+    <string name="widget_state_paused">PAUSADO</string>
+
+    <!-- FASE 3B: selector de tema persistente -->
+    <string name="theme_selector_cd">Cambiar tema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_group_original">ORIGINAL</string>
+    <string name="theme_group_beta">BETA</string>
+    <string name="theme_midnight_core">Midnight Core</string>
+    <string name="theme_black_infinity">Black Infinity</string>
+    <string name="theme_arctic_silver">Arctic Silver</string>
+    <string name="theme_cosmic_pulse">Cosmic Pulse</string>
+    <string name="theme_northern_lights">Northern Lights</string>
+
+    <!-- FASE 7B: temas Premium (Premium Visual Pack V4) -->
+    <string name="theme_group_premium">PREMIUM</string>
+    <string name="theme_aurora_luxe">Aurora Luxe</string>
+    <string name="theme_polar_pulse">Polar Pulse</string>
+    <string name="theme_boreal_harmony">Boreal Harmony</string>
+    <string name="theme_solar_veil">Solar Veil</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">Personaliza tu experiencia en AURORA MUSIC.</string>
+    <string name="settings_cd">Ajustes de la aplicación</string>
+    <!-- P2.6: apariencia separada en dos secciones independientes. -->
+    <string name="settings_app_appearance_title">APARIENCIA DE LA APLICACIÓN</string>
+    <string name="settings_app_appearance_description">Elige cómo se ve AURORA MUSIC. Los widgets no cambian.</string>
+    <string name="settings_app_background_title">Fondo de la aplicación</string>
+    <string name="settings_app_background_description">Elige cómo se ve AURORA MUSIC. Los widgets no cambian.</string>
+    <string name="settings_app_background_ambient_title">Ambiental dinámico</string>
+    <string name="settings_app_background_ambient_description">Usa los colores de tus portadas.</string>
+    <string name="settings_app_background_flat_title">Plano neutro</string>
+    <string name="settings_app_background_flat_description">Fondo oscuro uniforme, sin colores de portadas.</string>
+    <string name="settings_widget_appearance_title">APARIENCIA DE LOS WIDGETS</string>
+    <string name="settings_widget_appearance_description">Colores e identidad de los widgets de inicio. No cambia el aspecto de la app.</string>
+    <string name="settings_widget_theme_title">Tema de los widgets</string>
+    <string name="settings_widget_theme_description">Colores e identidad de los widgets de inicio. No cambia el aspecto de la app.</string>
+
+    <string name="settings_about">ACERCA DE</string>
+    <string name="settings_about_name">AURORA MUSIC</string>
+    <string name="settings_about_description">Reproductor de tu música local, sin cuentas ni servicios externos.</string>
+    <string name="settings_version_label">Versión %1$s (%2$d)</string>
+    <string name="settings_playback">REPRODUCCIÓN</string>
+    <string name="settings_shuffle_title">Reproducción aleatoria</string>
+    <string name="settings_shuffle_description">Activar aleatorio automáticamente al iniciar una nueva sesión de reproducción.</string>
+    <string name="settings_repeat_title">Modo de repetición</string>
+    <string name="settings_repeat_description">Selecciona el modo de repetición inicial de la reproducción.</string>
+    <string name="settings_library">BIBLIOTECA</string>
+    <string name="settings_sort_title">Ordenar canciones por</string>
+    <string name="settings_sort_description">Criterio de ordenación de la lista de la biblioteca.</string>
+    <string name="settings_sort_direction_title">Dirección de ordenación</string>
+    <string name="settings_sort_direction_description">Orden ascendente o descendente de la lista.</string>
+    <string name="settings_sort_by_title">Título</string>
+    <string name="settings_sort_by_artist">Artista</string>
+    <string name="settings_sort_by_album">Álbum</string>
+    <string name="settings_sort_by_duration">Duración</string>
+    <string name="settings_sort_by_date_added">Fecha de incorporación</string>
+    <string name="settings_sort_asc">Ascendente</string>
+    <string name="settings_sort_desc">Descendente</string>
+    <!-- P3.7-C7: carpetas adicionales leídas por el usuario (SAF) -->
+    <string name="settings_extra_folders_title">Carpetas adicionales</string>
+    <string name="settings_extra_folders_description">Leer también el audio de las carpetas que elijas (Descargas, Telegram, WhatsApp…), aunque Android no las indexe como música. Las descargas oficiales de Spotify van cifradas y no se pueden leer.</string>
+    <string name="settings_extra_folders_add">Añadir carpeta</string>
+    <string name="settings_extra_folders_remove">Quitar carpeta</string>
+    <string name="settings_extra_folders_empty">Sin carpetas adicionales todavía</string>
+    <!-- FASE 6-2.5A: identificación accesible de la opción vigente (check) -->
+    <string name="settings_option_selected">Opción seleccionada</string>
+    <string name="settings_licenses">LICENCIAS Y ATRIBUCIONES</string>
+    <string name="settings_licenses_card_title">Licencias y atribuciones</string>
+    <string name="settings_licenses_card_description">Procedencia y condiciones de uso de los recursos.</string>
+
+    <string name="licenses_title">Licencias y atribuciones</string>
+    <string name="licenses_intro">Información sobre la procedencia y las condiciones de uso de los recursos de AURORA MUSIC. Cuando una condición no está confirmada en la documentación del proyecto, se indica expresamente como pendiente de verificación.</string>
+    <string name="licenses_app_title">Aplicación y recursos propios</string>
+    <string name="licenses_app_body">El código, la interfaz y la identidad visual de AURORA MUSIC (incluidos los temas DARK, AMOLED y LIGHT) son recursos propios del proyecto, sin licencia externa declarada.</string>
+    <string name="licenses_beta_title">Temas Beta y recursos gráficos integrados</string>
+    <string name="licenses_beta_body">Los cinco temas Beta (Midnight Core, Black Infinity, Arctic Silver, Cosmic Pulse y Northern Lights) y sus diez fondos proceden de AURORA_BETA_THEMES_PACK. Procedencia declarada en su documentación (ASSET_LICENSES.md y MANIFEST): generación programática para este encargo mediante herramientas Pillow, NumPy y CairoSVG, sin material de terceros ni carátulas reales. El uso previsto por la documentación del paquete es su incorporación futura en la aplicación. No se declara dominio público y no se garantiza exclusividad ni ausencia de similitudes. La revisión legal final queda pendiente a cargo del titular del proyecto.</string>
+    <string name="licenses_typography_title">Tipografías: Inter (incorporada) y fuentes de los paquetes</string>
+    <string name="licenses_typography_body">AURORA MUSIC incorpora la tipografía Inter (pesos Regular, Medium, SemiBold y Bold), de The Inter Project Authors, distribuida bajo la Licencia de Fuentes Abiertas SIL (SIL Open Font License) versión 1.1. La fuente procede del repositorio oficial rsms/inter (release v4.1) y se integra íntegramente en la aplicación. El texto completo de la licencia consta en la sección siguiente. La documentación de los paquetes de temas propone además Noto Sans, Noto Sans Mono, Noto Serif y Lato (SIL Open Font License 1.1, según esa misma documentación) para renderizar sus muestras: no están incorporadas en la aplicación.</string>
+    <string name="licenses_inter_ofl_title">Inter — Licencia de Fuentes Abiertas SIL (SIL Open Font License 1.1)</string>
+    <string name="licenses_dependencies_title">Dependencias de terceros</string>
+    <string name="licenses_dependencies_body">La aplicación incorpora, mediante Gradle, bibliotecas de código abierto: AndroidX, Jetpack Compose, Material 3, Media3/ExoPlayer, Hilt/Dagger, Kotlin y Coil. Sus proyectos oficiales las publican bajo la Licencia Apache 2.0. Verificación formal de los textos de licencia: pendiente (los artefactos incorporados no incluyen dichos textos).</string>
+    <string name="licenses_premium_title">Paquete Premium (no integrado)</string>
+    <string name="licenses_premium_body">El paquete AURORA_PREMIUM_THEMES_PACK permanece fuera del desarrollo hasta disponer de su versión definitiva. Ninguno de sus recursos está incorporado en la aplicación.</string>
+
+    <!-- FASE 3C: pantalla Biblioteca (datos REALES de MediaStore) -->
+    <string name="library_badge">LOCAL</string>
+    <string name="library_badge_spotify">SPOTIFY</string>
+    <string name="library_source_local">En este teléfono</string>
+    <string name="library_source_spotify">Spotify</string>
+    <string name="library_search_hint">Buscar en la biblioteca</string>
+    <string name="library_search_clear">Limpiar búsqueda</string>
+    <string name="library_search_note">Búsqueda local sobre las canciones de tu dispositivo</string>
+    <string name="library_sections_label">Secciones</string>
+    <string name="library_sections_note">Recuentos reales de tu biblioteca local</string>
+    <string name="library_empty_title">Sin resultados</string>
+    <string name="library_empty_body">Ninguna canción local coincide con la búsqueda.</string>
+    <string name="library_all_tracks">Todas las canciones</string>
+    <string name="library_category_songs">Canciones</string>
+    <string name="library_category_albums">Álbumes</string>
+    <string name="library_category_artists">Artistas</string>
+    <string name="library_category_playlists">Playlists</string>
+    <string name="library_category_cd">Sección %1$s de la biblioteca</string>
+    <string name="library_playlists_pending">Próximamente</string>
+    <string name="library_footer">Biblioteca local · datos de tu dispositivo · sin reproducción</string>
+    <string name="library_preview_note">Vista previa con datos de demostración</string>
+
+    <!-- FASE 3C: estados de permiso, carga, vacío y error -->
+    <string name="library_permission_title">Acceso a tu música</string>
+    <string name="library_permission_body">AURORA MUSIC necesita leer los archivos de audio de tu dispositivo para mostrar tu biblioteca. No se envía nada a Internet y no se modifica ningún archivo.</string>
+    <string name="library_permission_button">Permitir acceso a la música</string>
+    <string name="library_denied_title">Permiso denegado</string>
+    <string name="library_denied_body">Sin acceso a los archivos de audio no podemos mostrar tu biblioteca.</string>
+    <string name="library_denied_permanent_body">El permiso fue bloqueado. Actívalo desde los ajustes de la aplicación para usar la biblioteca.</string>
+    <string name="library_open_settings">Abrir ajustes</string>
+    <string name="library_try_again">Intentar de nuevo</string>
+    <string name="library_loading">Cargando tu biblioteca…</string>
+    <string name="library_error_title">No se pudo leer la biblioteca</string>
+    <string name="library_retry">Reintentar</string>
+    <string name="library_no_songs_title">No hay canciones en el dispositivo</string>
+    <string name="library_no_songs_body">No se encontraron archivos de audio locales. Añade música a tu dispositivo y vuelve a intentarlo.</string>
+
+    <plurals name="library_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+
+    <!-- FASE 4: reproductor (pantalla completa + mini-barra) -->
+    <string name="player_title">Reproductor</string>
+    <string name="player_back_cd">Volver</string>
+    <string name="player_queue">Cola de reproducción</string>
+    <string name="player_no_queue">Sin cola de reproducción</string>
+    <string name="player_no_queue_body">Elige una canción de tu biblioteca para empezar.</string>
+    <string name="player_state_idle">Sin reproducción</string>
+    <string name="player_state_loading">Preparando reproducción…</string>
+    <string name="player_state_ready">Listo para reproducir</string>
+    <string name="player_state_playing">Reproduciendo</string>
+    <string name="player_state_paused">En pausa</string>
+    <string name="player_state_buffering">Cargando audio…</string>
+    <string name="player_state_ended">Fin de la cola</string>
+    <string name="player_state_error">Error de reproducción</string>
+    <string name="player_play">Reproducir</string>
+    <string name="player_pause">Pausar</string>
+    <!-- P3.7-C8: corazón de favorito (alternar en Hotlist) -->
+    <string name="player_favorite_add">Añadir a Hotlist</string>
+    <string name="player_favorite_remove">Quitar de Hotlist</string>
+    <!-- P3.7-C10: Spotify (login PKCE + catálogo + control remoto) -->
+    <string name="spotify_settings_title">Spotify</string>
+    <string name="spotify_settings_description">Conecta tu cuenta para ver tu biblioteca de Spotify en Aurora y controlarla desde aquí.</string>
+    <string name="spotify_connect">Conectar con Spotify</string>
+    <string name="spotify_disconnect">Desconectar</string>
+    <string name="spotify_connected_as">Conectado como %1$s</string>
+    <string name="spotify_not_configured">Falta configurar el Client ID de Spotify en el código.</string>
+    <string name="spotify_library_title">Tu biblioteca de Spotify</string>
+    <string name="spotify_saved_tracks">Canciones guardadas</string>
+    <string name="spotify_connect_card_title">Conecta tu cuenta</string>
+    <string name="spotify_connect_body">Inicia sesión con tu cuenta de Spotify para ver tus playlists y canciones guardadas aquí. Aurora nunca ve tu contraseña: el login ocurre en el navegador.</string>
+    <string name="spotify_play_local_cd">Reproducir en Aurora</string>
+    <string name="spotify_play_remote_cd">Reproducir en Spotify</string>
+    <string name="spotify_play_playlist_remote">Reproducir en Spotify</string>
+    <string name="spotify_not_installed">Instala la app de Spotify para reproducir desde Aurora.</string>
+    <string name="spotify_remote_not_connected">No se pudo conectar con Spotify. Reconecta tu cuenta en Ajustes &gt; Spotify y vuelve a intentarlo.</string>
+    <string name="spotify_premium_required">Reproducir en Spotify requiere una cuenta Premium.</string>
+    <string name="spotify_generic_error">No se pudo conectar con Spotify. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="spotify_http_error">Spotify respondió con un error (HTTP %1$d). Inténtalo de nuevo.</string>
+    <string name="spotify_error_detail">No se pudo conectar con Spotify (%1$s). Inténtalo de nuevo.</string>
+    <string name="spotify_playlist_unavailable">Esta playlist no es tuya: Spotify solo permite leer el contenido de tus propias playlists.</string>
+    <string name="spotify_account_not_registered">Tu cuenta de Spotify no está registrada en esta app. Añade su correo en el Developer Dashboard (User Management) y reconecta tu cuenta.</string>
+    <string name="spotify_client_id_label">Client ID de Spotify (el tuyo)</string>
+    <string name="spotify_client_id_hint_default">Vacío: se usa el incluido en Aurora</string>
+    <string name="spotify_client_id_help_default">Crea tu app gratis en el Developer Dashboard, registra aurora-music://auth-callback y tu correo en User Management, y pega aquí tu Client ID.</string>
+    <string name="spotify_client_id_help_valid">Client ID válido. Si la sesión era de otro Client ID, se cerrará: vuelve a conectar.</string>
+    <string name="spotify_client_id_invalid">Debe tener 32 caracteres hexadecimales.</string>
+    <string name="spotify_client_id_save">Guardar</string>
+    <string name="spotify_no_playlists">No se encontraron playlists.</string>
+    <string name="spotify_search_hint">Buscar en Spotify</string>
+    <string name="spotify_search_clear_cd">Borrar búsqueda</string>
+    <string name="spotify_search_empty">Sin resultados para tu búsqueda.</string>
+    <string name="spotify_cat_songs">Canciones</string>
+    <string name="spotify_cat_albums">Álbumes</string>
+    <string name="spotify_cat_artists">Artistas</string>
+    <string name="spotify_cat_playlists">Playlists</string>
+    <string name="spotify_no_albums">No se encontraron álbumes guardados.</string>
+    <string name="spotify_no_artists">No se encontraron artistas seguidos.</string>
+    <string name="spotify_no_artist_albums">Este artista no tiene álbumes visibles.</string>
+    <string name="home_recent_songs">Canciones recientes</string>
+    <string name="home_spotify_title">Tu Spotify</string>
+    <string name="home_genres_title">Géneros y estados de ánimo</string>
+    <string name="lyrics_open_cd">Letra</string>
+    <string name="lyrics_title">Letra</string>
+    <string name="lyrics_loading">Buscando tu letra…</string>
+    <string name="lyrics_loading_online">Buscando en LRCLIB…</string>
+    <string name="lyrics_none_local_title">Sin letra en este teléfono</string>
+    <string name="lyrics_none_local_body">No hay un archivo .lrc junto a este audio ni una copia guardada. Puedes buscarla en línea.</string>
+    <string name="lyrics_search_online">Buscar en línea</string>
+    <string name="lyrics_not_found_title">Letra no encontrada</string>
+    <string name="lyrics_not_found_body">LRCLIB no tiene esta canción. Si tienes el .lrc junto al archivo de audio, Aurora lo usará automáticamente.</string>
+    <string name="lyrics_error">No se pudo buscar la letra. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="lyrics_retry">Reintentar</string>
+    <string name="lyrics_source_local">Archivo .lrc local</string>
+    <string name="lyrics_source_cache">Copia guardada</string>
+    <string name="lyrics_source_online">LRCLIB</string>
+    <string name="spotify_queue_title">Cola de Spotify</string>
+    <string name="spotify_queue_empty_title">Sin cola de Spotify</string>
+    <string name="spotify_queue_empty_body">Reproduce algo de Spotify y su cola aparecerá aquí.</string>
+    <string name="spotify_menu_play">Reproducir</string>
+    <string name="settings_crossfade_title">Crossfade</string>
+    <string name="settings_crossfade_description">Transición suave entre canciones al cambiar de pista.</string>
+    <string name="settings_crossfade_off">Desactivado</string>
+    <string name="settings_crossfade_seconds">%1$d s</string>
+    <string name="spotify_menu_queue_next">Añadir a continuación</string>
+    <string name="spotify_menu_add_to_playlist">Añadir a playlist</string>
+    <string name="spotify_playlist_dialog_title">Añadir a playlist</string>
+    <string name="spotify_playlist_dialog_create">Crear playlist nueva</string>
+    <string name="spotify_playlist_dialog_name_hint">Nombre de la playlist</string>
+    <string name="spotify_playlist_dialog_confirm">Añadir</string>
+    <string name="spotify_playlist_dialog_cancel">Cancelar</string>
+    <string name="spotify_playlist_created">Playlist creada y tema añadido</string>
+    <string name="spotify_playlist_added">Tema añadido a la playlist</string>
+    <string name="spotify_playlist_error">No se pudo completar la operación</string>
+    <string name="player_next">Siguiente</string>
+    <string name="player_previous">Anterior</string>
+    <string name="player_shuffle">Aleatorio</string>
+    <string name="player_shuffle_active">Aleatorio activado</string>
+    <string name="player_repeat">Repetir</string>
+    <string name="player_repeat_off">Repetir desactivado</string>
+    <string name="player_repeat_one">Repetir una pista</string>
+    <string name="player_repeat_all">Repetir toda la cola</string>
+    <string name="player_seek">Posición de reproducción</string>
+    <string name="player_position_label">Posición %1$s de %2$s</string>
+
+    <!-- FASE 4: botón de cola + vista de cola -->
+    <string name="player_queue_cd">Ver cola de reproducción</string>
+    <string name="queue_now_playing">Reproduciendo ahora</string>
+    <plurals name="queue_count">
+        <item quantity="one">%1$d pista</item>
+        <item quantity="other">%1$d pistas</item>
+    </plurals>
+    <string name="now_playing_bar_cd">Abrir reproductor</string>
+    <!-- P3.3: texto integro de la SIL OFL 1.1 que acompana a los archivos Inter empaquetados (res/font). -->
+    <string name="licenses_inter_ofl_body">Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION AND CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</string>
+</resources>

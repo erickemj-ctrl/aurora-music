@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programa Beta — AURORA MUSIC</title>
+  <meta name="description" content="Todo lo necesario para participar en el programa beta de AURORA MUSIC: requisitos, instalación, reporte de errores y actualizaciones.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" aria-hidden="true"><span>AURORA MUSIC</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#caracteristicas">Características</a>
+        <a href="gallery.html">Galería</a>
+        <a href="beta.html" aria-current="page">Programa Beta</a>
+        <a href="downloads.html">Descargas</a>
+        <a href="changelog.html">Versiones</a>
+        <a href="support.html">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Programa beta</span>
+          <h2>Prueba AURORA MUSIC y ayúdanos a mejorarlo</h2>
+          <p>
+            Participar en la beta significa instalar una versión de pruebas de la
+            aplicación, usarla en tu día a día y contarnos qué falla y qué mejoraría.
+            Es un grupo reducido y la primera etapa es completamente gratuita.
+          </p>
+        </div>
+
+        <div class="alert">
+          <strong>Estado actual:</strong> <span data-status></span>.
+          Las instrucciones de esta página están listas; el formulario de solicitud y
+          la primera APK se publicarán cuando se apruebe el arranque de la beta.
+        </div>
+
+        <div class="section-head" style="margin-top:46px">
+          <span class="kicker">Qué esperamos</span>
+          <h2>Responsabilidades del tester</h2>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔍</div>
+            <h3>Qué debes comprobar</h3>
+            <ul class="clean">
+              <li>La aplicación instala y arranca sin bloquearse.</li>
+              <li>Las pantallas principales se muestran correctamente en tu dispositivo.</li>
+              <li>La navegación básica funciona y no hay recortes de texto.</li>
+              <li>El rendimiento es aceptable (calentamiento, batería, memoria).</li>
+              <li>Tras actualizar a una beta nueva, tus datos siguen intactos.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📝</div>
+            <h3>Cómo participar</h3>
+            <ul class="clean">
+              <li>Enviar la solicitud con los datos mínimos (alias, dispositivo, Android).</li>
+              <li>Aceptar las condiciones de participación en beta.</li>
+              <li>Reportar al menos un hallazgo por versión probada.</li>
+              <li>Actualizar a cada beta nueva que se publique.</li>
+              <li>No compartir APK fuera de los canales oficiales.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top:52px">
+          <span class="kicker">Paso a paso</span>
+          <h2>Cómo participar</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Solicita tu plaza</h3>
+            <p>Completa el formulario de participación (se habilitará con la apertura de la
+               beta). Solo pedimos alias o nombre, correo, modelo de dispositivo y versión
+               de Android: nada más, y no se publica esa información.</p>
+          </li>
+          <li>
+            <h3>Acepta las condiciones</h3>
+            <p>Instalas una versión de prueba que puede fallar, perder datos o consumir
+               más batería. Puedes abandonar la beta en cualquier momento.</p>
+          </li>
+          <li>
+            <h3>Descarga la APK oficial</h3>
+            <p>Desde <a href="downloads.html">Descargas</a> o desde
+               <a data-link="releasesUrl" href="#">GitHub Releases</a>. Única fuente
+               autorizada de descarga.</p>
+          </li>
+          <li>
+            <h3>Verifica e instala</h3>
+            <p>Comprueba el SHA-256 publicado y sigue la
+               <a href="downloads.html">guía de instalación</a>.</p>
+          </li>
+          <li>
+            <h3>Reporta errores y sugerencias</h3>
+            <p>Usa las plantillas de GitHub Issues:
+               <a data-link="issuesUrl" href="#">Bug Report</a>,
+               <a data-link="issuesUrl" href="#">Feature Request</a> o
+               <em>General Feedback</em>. Incluye versión, dispositivo y pasos.</p>
+          </li>
+          <li>
+            <h3>Recibe las nuevas versiones</h3>
+            <p>Te avisamos por el canal de anuncios del proyecto (Discussions o correo)
+               y esta página se actualiza automáticamente con cada publicación.</p>
+          </li>
+        </ol>
+
+        <div class="section-head" style="margin-top:52px">
+          <span class="kicker">Reportes</span>
+          <h2>Qué incluir en un reporte</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Errores</h3>
+            <p>Versión instalada, modelo de dispositivo, versión de Android, pasos para
+               reproducir, resultado esperado y obtenido, frecuencia y capturas.</p>
+          </article>
+          <article class="card">
+            <h3>Sugerencias</h3>
+            <p>Descripción de la propuesta, qué problema resuelve, beneficio esperado y
+               un ejemplo de uso.</p>
+          </article>
+          <article class="card">
+            <h3>Opinión general</h3>
+            <p>Experiencia global, facilidad de uso, rendimiento, diseño, problemas
+               encontrados y recomendaciones.</p>
+          </article>
+        </div>
+
+        <div class="cta" style="margin-top:48px">
+          <h2>¿Listo para empezar?</h2>
+          <p>Cuando la beta se abra, publicaremos aquí el formulario de solicitud y la
+             primera descarga oficial.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="downloads.html">Ir a descargas</a>
+            <a class="btn btn-ghost" data-link="issuesUrl" href="#">Ver los canales de reporte</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span data-year>2026</span> AURORA MUSIC · Todos los derechos reservados.</span>
+        <span><a href="support.html">Contacto y soporte</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/releases.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

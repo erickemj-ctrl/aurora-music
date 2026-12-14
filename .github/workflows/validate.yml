@@ -1,0 +1,84 @@
+# ============================================================
+# AURORA MUSIC — Validación de infraestructura
+# ------------------------------------------------------------
+# Comprueba en cada push/PR que:
+#   1. Existen los archivos clave del repositorio.
+#   2. No se han subido APK ni claves de firma.
+#   3. No hay credenciales obvias en los ficheros de texto.
+#   4. El sitio no apunta a rutas locales.
+#   5. La documentación obligatoria existe.
+# Es una validación ligera: no compila la aplicación.
+# ============================================================
+name: "Validate: estructura, seguridad y documentación"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Archivos obligatorios
+        run: |
+          set -e
+          missing=0
+          for f in README.md CHANGELOG.md SECURITY.md LICENSE \
+                   docs/01_SERVICE_EVALUATION.md \
+                   docs/04_BETA_RELEASE_GUIDE.md \
+                   docs/08_SECURITY_GUIDE.md \
+                   website/index.html; do
+            if [ ! -f "$f" ]; then echo "::error::Falta $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: 2. Sin APK ni claves de firma en el repositorio
+        run: |
+          set -e
+          found=$(git ls-files | grep -Ei '\.(apk|aab|jks|keystore|p12|pfx|pepk)$' || true)
+          if [ -n "$found" ]; then
+            echo "::error::Archivo prohibido en el repositorio:"$'\n'"$found"
+            exit 1
+          fi
+          echo "No hay binarios ni claves versionados."
+
+      - name: 3. Sin credenciales obvias
+        run: |
+          set -e
+          # Patrones típicos: tokens, claves privados, secretos literales
+          if grep -rInE --exclude-dir=.git \
+              -e 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' \
+              -e 'ghp_[A-Za-z0-9]{20,}' \
+              -e 'github_pat_[A-Za-z0-9_]{20,}' \
+              -e 'AKIA[0-9A-Z]{16}' \
+              -e 'AIza[0-9A-Za-z_\-]{35}' \
+              . ; then
+            echo "::error::Posible credencial detectada (ver salida superior)."
+            exit 1
+          fi
+          echo "Sin credenciales evidentes."
+
+      - name: 4. Sin rutas locales en el sitio
+        run: |
+          set -e
+          if grep -rInE --include='*.html' --include='*.js' --include='*.css' \
+              -e 'C:\\\\Users' -e 'file:///' website/ ; then
+            echo "::error::Ruta local expuesta en el sitio."
+            exit 1
+          fi
+          echo "Sitio sin rutas locales."
+
+      - name: 5. Marcadores pendientes de configuración
+        run: |
+          set -e
+          if grep -rn "TU_USUARIO" website/js/config.js >/dev/null 2>&1; then
+            echo "::warning::website/js/config.js todavía contiene TU_USUARIO: reemplazar antes de publicar."
+          fi
+          echo "Comprobación completada."

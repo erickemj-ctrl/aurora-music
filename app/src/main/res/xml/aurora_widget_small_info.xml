@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W2.2: widget pequeño 2x2 (familia responsive). Redimensionable en X e Y;
+     el mínimo 96x96dp muestra solo la carátula. Sin polling. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="96dp"
+    android:minHeight="96dp"
+    android:minResizeWidth="96dp"
+    android:minResizeHeight="96dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_preview_small"
+    android:previewLayout="@layout/widget_preview_small"
+    android:previewImage="@drawable/ic_widget_note"
+    android:description="@string/widget_description"
+    android:resizeMode="horizontal|vertical" />

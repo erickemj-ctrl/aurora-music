@@ -1,0 +1,106 @@
+# ============================================================
+# AURORA MUSIC — Catálogo de versiones (Version Catalog)
+# FASE 3A: subconjunto mínimo realmente usado.
+# FASE 3B: se incorporan Navigation, DataStore, Hilt y KSP porque el
+# código YA los utiliza (regla: nada se agrega sin uso real).
+# El catálogo completo previsto en FASE 0 vive en docs/DEPENDENCIES.md.
+# ============================================================
+
+[versions]
+# --- Build (verificados en FASE 3A PASO 5 contra fuentes oficiales) ---
+agp = "9.5.3"                 # Maven Google: última estable
+kotlin = "2.4.21"             # última estable de la línea 2.4 (tabla oficial kotlin-support de Android)
+androidxCoreKtx = "1.19.1"
+androidxLifecycle = "2.11.0"
+androidxActivity = "1.12.0"
+
+# --- FASE 3B: navegación / persistencia / DI / procesamiento ---
+# KSP 2.3.15: kotlinlang.org/docs/ksp-overview.html (23-11-2026) declara
+# soporte para KGP 2.3.20–2.4.x, AGP >= 8.13.0, Gradle >= 8.13, JDK >= 17
+# → cubre nuestro stack (KGP 2.4.21 / AGP 9.5.3 / Gradle 9.6.0 / JDK 21).
+# dagger.dev/dev-guide/ksp: "Dagger's KSP support is stable as of
+# Dagger 2.60+ and KSP 2.3.9+" → Hilt 2.61 + KSP 2.3.15 cumplen ambas.
+ksp = "2.3.15"
+hilt = "2.61"                 # dagger-2.61 (2026-12-02): runtime + compiler + plugin
+androidxHilt = "1.4.0"        # androidx.hilt:hilt-navigation-compose (hiltViewModel)
+navigationCompose = "2.10.2"  # aar-metadata: minCompileSdk=37, minAGP=9.1.0
+datastore = "1.3.0"           # aar-metadata: minCompileSdk=34, minAGP=8.1.1
+junit = "4.13.2"
+# P2.6-B-C1: tests deterministas de concurrencia del ViewModel (solo test).
+# Alineada con el kotlinx-coroutines-core en uso (1.10.2, transitiva vía Lifecycle).
+kotlinxCoroutines = "1.10.2"
+# FASE 3C: carátulas locales de la biblioteca (decisión D-10, Coil 2.7.0 ya
+# verificado en FASE 0 en Maven Central). Nueva entrada, no cambia versiones existentes.
+coil = "2.7.0"
+# FASE 4: motor de reproducción. Última versión ESTABLE en Maven Google
+# (group-index.xml consultado en FASE 4): 1.11.1. Existe un 1.12.0 pero SOLO
+# como alpha/beta/rc → excluido por regla de fase (nada pre-lanzamiento).
+# aar-metadata de media3-exoplayer/media3-session: minCompileSdk=36 (nuestro
+# compileSdk 37 ≥ 36 ✓). POMs verificados: dependencias transitivas reales.
+media3 = "1.11.1"
+# W1: widgets de pantalla de inicio (Glance). Última estable en Maven Google
+# (1.3.0 es alpha → excluido por la misma regla de estabilidad del proyecto).
+glance = "1.2.0"
+# P3.7-C11: Spotify App Remote oficial 0.8.0. NO está en Maven Central (comprobado):
+# se distribuye como AAR oficial en GitHub (spotify/android-sdk, release
+# v0.8.0-appremote_v2.1.0-auth) y se referencia como fichero local en app/libs/.
+# Gson es su dependencia documentada (JsonMapper por defecto del SDK).
+gson = "2.11.0"
+
+# BOM 2026.09.00 (Compose 1.12.1). La BOM 2026.12.00 (Compose 1.13.1) exige
+# compileSdk >= 37.1 (aar-metadata: minCompileSdk=37, minCompileMinorSdk=1) y
+# en el equipo solo está la plataforma android-37.0 (instalar componentes del
+# SDK está restringido). Desviación documentada en DEPENDENCIES.md §8 / D-18.
+composeBom = "2026.09.00"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCoreKtx" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidxLifecycle" }
+# FASE 3B: collectAsStateWithLifecycle — recoger el Flow del tema respetando
+# el ciclo de vida (requisito de la fase; no confundir con collectAsState).
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
+# FASE 3B: navegación real entre Inicio y Biblioteca.
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+# FASE 3B: persistencia de la preferencia de tema.
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+# FASE 3B: hiltViewModel() para los ViewModels en Compose.
+androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "androidxHilt" }
+# FASE 3B: runtime + compiler de Hilt (el compiler va en configuración `ksp`).
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+# FASE 3B: pruebas unitarias (ThemeMode y persistencia del tema).
+junit = { module = "junit:junit", version.ref = "junit" }
+# P2.6-B-C1: utilidades de test de corrutinas (runTest, StandardTestDispatcher). Solo tests.
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+# FASE 3C: carga de carátulas locales (content:// de MediaStore) con fallback
+# al gradiente del Design System cuando no existe carátula.
+coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
+# FASE 4: motor de reproducción (ExoPlayer) y sesión multimedia
+# (MediaSessionService: notificación, pantalla bloqueado y Bluetooth).
+# Sin media3-ui: la interfaz es propia y usa el Design System existente.
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
+# W1: widgets Glance (appwidget + Material3). Sin otras dependencias nuevas.
+glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+# P3.7-C11: Gson, dependencia documentada de Spotify App Remote.
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+# Iconos de reproducción (SkipPrev/SkipNext/Pause) que NO están en material-icons-core.
+# Usados por la pantalla de demostración de FASE 3A.
+compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# FASE 3B: procesamiento de anotaciones (SIN KAPT — prohibido en esta fase).
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+# FASE 3B: inyección de dependencias.
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

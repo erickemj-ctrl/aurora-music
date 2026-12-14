@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- FASE 3A: sin permisos. Solo se agregan permisos estrictamente necesarios. -->
+
+    <!-- FASE 3C: SOLO lectura de audio, estrictamente lo necesario para MediaStore.
+         - API 30–32 (Android 11/12): READ_EXTERNAL_STORAGE limitada con maxSdkVersion="32".
+         - API 33+ (Android 13+): READ_MEDIA_AUDIO (el permiso de almacenamiento ya no aplica).
+         Sin MANAGE_EXTERNAL_STORAGE, sin escritura, sin imágenes/vídeo, sin notificaciones.
+         Se solicitan en tiempo de uso y SOLO cuando el usuario pide acceder a la biblioteca. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- P3.7-C10: red solo para la Web API de Spotify (login PKCE, catálogo y
+         control remoto). Sin ella la función de Spotify no puede operar. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- P3.7-C10: visibilidad de la app de Spotify (abrir temas / control remoto). -->
+    <queries>
+        <package android:name="com.spotify.music" />
+    </queries>
+
+    <!-- FASE 4: reproducción en primer plano (Media3 / MediaSessionService).
+         - FOREGROUND_SERVICE: obligatoria para cualquier servicio en primer
+           plano desde API 28.
+         - FOREGROUND_SERVICE_MEDIA_PLAYBACK: obligatoria desde API 34
+           (targetSdk 36); sin ella el sistema lanza
+           MissingForegroundServiceTypeException al iniciar el servicio.
+         - WAKE_LOCK: necesaria para ExoPlayer.setWakeMode(WAKE_MODE_LOCAL).
+           Verificado por bytecode (FASE 4): sin este permiso, WakeLockManager
+           de Media3 OMITE el wake lock con un aviso en log (no crashea), pero
+           la reproducción con pantalla bloqueada quedaría sin soporte de CPU.
+           Es un permiso normal: se concede al instalar, sin diálogo.
+         - NO se agrega POST_NOTIFICATIONS: investigado en FASE 4 — las
+           notificaciones de sesión multimedia están exentas del permiso
+           (developer.android.com/develop/ui/views/notifications/notification-permissions#media-exceptions)
+           y un servicio en primer plano tampoco lo necesita para arrancar. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".AuroraMusicApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AuroraMusic">
+
+        <activity
+            android:name=".MainActivity"
+            android:launchMode="singleTop"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- P3.7-C10: retorno del login de Spotify (PKCE). Debe coincidir
+                 exactamente con la Redirect URI registrada en el dashboard. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="aurora-music"
+                    android:host="auth-callback" />
+            </intent-filter>
+        </activity>
+
+        <!-- FASE 4: servicio de reproducción en primer plano (Media3).
+             - exported="true": lo exige MediaSessionService para que
+               MediaController (en el mismo proceso) y los clientes de
+               Bluetooth puedan conectarse a la sesión.
+             - foregroundServiceType="mediaPlayback" + permiso
+               FOREGROUND_SERVICE_MEDIA_PLAYBACK: obligatorios con
+               targetSdk 34+.
+             - El action identifica la implementación Media3 (la usa
+               SessionToken/ComponentName para conectar). -->
+        <service
+            android:name=".player.AuroraPlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- W1: widget compacto de pantalla de inicio (Jetpack Glance).
+             Reutiliza la sesión existente vía PlayerManager; no crea
+             reproductor ni servicio nuevos. -->
+        <receiver
+            android:name=".ui.widget.AuroraWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aurora_widget_info" />
+        </receiver>
+
+        <!-- W2.2: familia de widgets (pequeño/mediano/grande) sobre el
+             núcleo compartido; el provider heredado se conserva. -->
+        <receiver
+            android:name=".ui.widget.AuroraSmallWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aurora_widget_small_info" />
+        </receiver>
+        <receiver
+            android:name=".ui.widget.AuroraMediumWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aurora_widget_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".ui.widget.AuroraLargeWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_large_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aurora_widget_large_info" />
+        </receiver>
+    </application>
+
+</manifest>

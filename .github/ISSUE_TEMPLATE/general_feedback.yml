@@ -1,0 +1,83 @@
+name: "💬 General Feedback"
+description: "Compartir tu experiencia general con la beta de AURORA MUSIC."
+title: "[Feedback]: "
+labels: ["feedback", "beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tu opinión como tester nos ayuda a decidir prioridades.
+        Usa tu alias, no datos personales.
+
+  - type: dropdown
+    id: overall
+    attributes:
+      label: "Experiencia general"
+      options:
+        - "Excelente"
+        - "Buena"
+        - "Aceptable"
+        - "Regular"
+        - "Mala"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: usability
+    attributes:
+      label: "Facilidad de uso"
+      options:
+        - "Muy intuitiva"
+        - "Intuitiva"
+        - "Algo confusa"
+        - "Difícil de usar"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: performance
+    attributes:
+      label: "Rendimiento"
+      options:
+        - "Fluido"
+        - "Correcto"
+        - "Lento en algunos momentos"
+        - "Lento / con bloqueos"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: design
+    attributes:
+      label: "Diseño"
+      options:
+        - "Me gusta mucho"
+        - "Correcto"
+        - "Mejorable"
+        - "No me gusta"
+    validations:
+      required: true
+
+  - type: textarea
+    id: issues
+    attributes:
+      label: "Problemas encontrados"
+      description: "Si es un error concreto, considera abrir un Bug Report aparte."
+
+  - type: textarea
+    id: recommendations
+    attributes:
+      label: "Recomendaciones"
+      description: "Qué cambiarías o añadirías y por qué."
+
+  - type: input
+    id: version
+    attributes:
+      label: "Versión probada"
+      placeholder: "0.1.0-beta.1"
+
+  - type: textarea
+    id: device
+    attributes:
+      label: "Dispositivo y versión de Android"
+      placeholder: "Samsung Galaxy A54 · Android 14"

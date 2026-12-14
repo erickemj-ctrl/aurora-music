@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W2.2: widget grande panorámico 5x2 (familia responsive).
+     Redimensionable en X e Y; mínimo 220x140dp. Sin polling. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="220dp"
+    android:minHeight="140dp"
+    android:minResizeWidth="220dp"
+    android:minResizeHeight="140dp"
+    android:targetCellWidth="5"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_preview_expanded"
+    android:previewLayout="@layout/widget_preview_expanded"
+    android:previewImage="@drawable/ic_widget_note"
+    android:description="@string/widget_description"
+    android:resizeMode="horizontal|vertical" />

@@ -1,0 +1,89 @@
+PROCEDIMIENTO DE ENTREGAS APK — AURORA MUSIC
+Aplicable a todas las versiones futuras. No sustituye al informe por fase.
+
+====================================================================
+1. IDENTIFICACIÓN DE LA ENTREGA
+====================================================================
+- Cada entrega se guarda en su propia carpeta:
+    Proyecto Aurora/Entregas/APK/<FASE>/
+  Ejemplo: Entregas/APK/7D-2B.2.8/
+- Nombre del paquete: Aurora-Music-<fase-sin-puntos>.apk
+- Contenido mínimo de cada carpeta:
+    - Aurora-Music-<fase>.apk
+    - README-Instalacion.txt
+    - SHA256SUMS.txt
+- No sobrescribir entregas anteriores. Si la carpeta ya existe,
+  detenerse y comunicarlo antes de reemplazar nada.
+
+====================================================================
+2. PRESERVAR EL ARTEFACTO VALIDADO (REGLA PRINCIPAL)
+====================================================================
+- Usar SIEMPRE la APK exacta validada en el informe de la fase.
+- Verificar su SHA-256 contra el declarado en el informe ANTES de copiar.
+- NO recompilar si la APK original existe y su hash coincide.
+- Si el hash no coincide o la APK no se encuentra: DETENER, informar de
+  la discrepancia y pedir autorización. No sustituir en silencio.
+
+====================================================================
+3. VERIFICACIÓN DE IDENTIDAD
+====================================================================
+Registrar por cada APK:
+  - Application ID, versionName, versionCode.
+  - Variante de compilación (debug/release).
+  - Arquitecturas incluidas (ABI).
+  - Tamaño exacto en bytes.
+  - SHA-256 de la APK.
+  - Certificado de firma (DN, SHA-256 del certificado).
+
+====================================================================
+4. CONTINUIDAD DE FIRMA (FUNDAMENTAL)
+====================================================================
+- Registrar QUÉ certificado firma la APK (debug o release).
+- Las actualizaciones encima solo funcionan si la nueva versión tiene la
+  MISMA firma que la instalada. Una firma distinta obliga a desinstalar
+  (y se pierden datos locales).
+- Si se usa la clave DEBUG LOCAL (C:\Users\<usuario>\.android\debug.keystore):
+  * Preservar SIEMPRE ese keystore (hacer copia de seguridad).
+  * Nunca dejar que se regenere.
+  * Las compilaciones futuras deben usar la MISMA variante + keystore.
+  * Documentar la limitación en cada entrega.
+- Antes de recomendar una actualización, comprobar la continuidad de firma.
+
+====================================================================
+5. COPIA Y VERIFICACIÓN
+====================================================================
+- Copiar la APK original a la carpeta de entrega.
+- Calcular SHA-256 de origen y destino; deben coincidir.
+- Verificar igualdad byte a byte y conservación del tamaño.
+- El hash debe coincidir exactamente con el declarado en el informe.
+
+====================================================================
+6. SEPARACIÓN DE VERSIONES
+====================================================================
+- Distinguir APK experimentales (uso interno) de APK aprobadas para
+  evaluación de usuario. Indicarlo en el README.
+- Solo entregar versiones cuya procedencia y compilación estén
+  identificadas (informe de fase asociado).
+- Conservar todas las entregas anteriores; no sustituir artefactos
+  históricos.
+
+====================================================================
+7. DOCUMENTACIÓN DE INSTALACIÓN
+====================================================================
+- Cada entrega incluye README-Instalacion.txt con instrucciones para el
+  usuario final, advertencia de no desinstalar para conservar datos y
+  canal de reporte de errores.
+
+====================================================================
+8. FLUJO RESUMEN POR ENTREGA
+====================================================================
+  1. Localizar APK validada de la fase.
+  2. Verificar SHA-256 contra el informe.
+  3. Inspeccionar identidad + firma.
+  4. Comprobar continuidad de firma.
+  5. Crear carpeta Entregas/APK/<fase>/.
+  6. Copiar APK + verificar (hash + byte a byte).
+  7. Generar SHA256SUMS.txt y README-Instalacion.txt.
+  8. Informar con clasificación: VERIFICADA / CON RESERVAS / BLOQUEADA.
+
+FIN DEL PROCEDIMIENTO

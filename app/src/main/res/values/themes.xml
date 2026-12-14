@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base de la Activity. Los colores reales los controla Compose
+         (AuroraTheme). Provisional: sin AppCompat para no añadir dependencias. -->
+    <style name="Theme.AuroraMusic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/aurora_background</item>
+    </style>
+</resources>

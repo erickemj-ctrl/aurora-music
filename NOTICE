@@ -1,0 +1,32 @@
+Aurora Music
+Copyright 2026 Proyecto Aurora contributors
+
+This product includes software developed under the Apache License 2.0
+(see LICENSE for the full text).
+
+Third-party components
+
+- AndroidX, Jetpack Compose, Media3, Glance, DataStore, Room (via
+  WorkManager), Coil and Kotlin — Apache License 2.0, The Android Open
+  Source Project / JetBrains. See https://developer.android.com/jetpack
+  and their respective repositories for license texts.
+- Gson — Apache License 2.0, Google.
+- Spotify App Remote SDK 0.8.0 (app/libs/spotify-app-remote-release-0.8.0.aar)
+  — © Spotify AB. Included as a binary AAR under Spotify's App Remote SDK
+  terms; see https://developer.spotify.com/documentation/android/sdk/
+  for the applicable terms.
+
+Trademarks
+
+"Spotify" and the Spotify logo, and any other product or trade names used
+in this repository or documentation, are the marks of their respective
+owners. This project is not affiliated with, sponsored, or endorsed by
+Spotify AB. Aurora Music communicates with Spotify only through its
+official Web API (metadata, under the account and application the user
+configures) and through the official Spotify app via the App Remote SDK;
+audio is never embedded in, extracted from, or redistributed by Aurora
+Music.
+
+Lyrics in this app are either read from files the user provides locally
+(.lrc sidecars) or fetched on demand from LRCLIB (https://lrclib.net),
+whose contributions remain subject to their respective rights holders.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W1/W2: metadatos del widget (compacto y ampliado, Glance Responsive).
+     updatePeriodMillis=0: sin polling; la actualización ocurre al
+     añadir/redimensionar, tras cada acción y con la sesión viva. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="80dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="80dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_preview_compact"
+    android:previewLayout="@layout/widget_preview_expanded"
+    android:previewImage="@drawable/ic_widget_note"
+    android:description="@string/widget_description"
+    android:resizeMode="horizontal" />

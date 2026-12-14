@@ -1,0 +1,100 @@
+name: "🐛 Bug Report"
+description: "Reportar un error de AURORA MUSIC en la beta."
+title: "[Bug]: "
+labels: ["bug", "beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar el error. Cuanto más preciso sea el informe, más rápido
+        podremos reproducirlo. **No incluyas datos personales ni contenido del código fuente.**
+
+  - type: input
+    id: version
+    attributes:
+      label: "Versión instalada"
+      description: "Ej.: 0.1.0-beta.1 (Ajustes → Acerca de, o nombre del APK descargado)."
+      placeholder: "0.1.0-beta.1"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: "Modelo del dispositivo"
+      description: "Marca y modelo exactos."
+      placeholder: "Samsung Galaxy A54"
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: "Versión de Android"
+      description: "Ej.: Android 14 (Ajustes → Acerca del teléfono)."
+      placeholder: "Android 14"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Descripción del problema"
+      description: "Qué ocurre y desde cuándo."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Pasos para reproducirlo"
+      description: "Lista numerada y lo más concreta posible."
+      value: |
+        1. Abro la aplicación
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Resultado esperado"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Resultado obtenido"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: "Frecuencia del problema"
+      options:
+        - "Siempre (100%)"
+        - "A menudo (>50%)"
+        - "A veces (~20%)"
+        - "Una sola vez"
+        - "Sin patrón claro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Capturas o evidencias"
+      description: "Arrastra capturas, GIF o el log. Borra antes cualquier dato personal visible."
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Comprobaciones previas"
+      options:
+        - label: "He verificado que la versión indicada es la instalada."
+          required: true
+        - label: "He comprobado que el APK procedía del enlace oficial."
+        - label: "He buscado el problema en Issues abiertos."

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descargas — AURORA MUSIC</title>
+  <meta name="description" content="Descarga la última beta de AURORA MUSIC: versión, compilación, novedades, requisitos y verificación SHA-256.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" aria-hidden="true"><span>AURORA MUSIC</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#caracteristicas">Características</a>
+        <a href="gallery.html">Galería</a>
+        <a href="beta.html">Programa Beta</a>
+        <a href="downloads.html" aria-current="page">Descargas</a>
+        <a href="changelog.html">Versiones</a>
+        <a href="support.html">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Descargas</span>
+          <h2>Versión actual</h2>
+          <p>
+            Datos reales procedentes de las publicaciones de GitHub Releases.
+            No se muestran versiones, compilaciones ni enlaces inventados.
+          </p>
+        </div>
+
+        <div id="release-list"></div>
+
+        <div class="grid grid-2" style="margin-top:34px">
+          <div class="card">
+            <h3>Requisitos</h3>
+            <ul class="clean">
+              <li>Sistema operativo: <span data-android>—</span></li>
+              <li>Arquitectura: ARM64 / armeabi-v7a (confirmar por versión)</li>
+              <li>Espacio libre: consultar el tamaño del APK publicado</li>
+              <li>Permiso de instalación de apps de origen desconocido</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Tabla resumen</h3>
+            <div class="table-wrap" style="border:0">
+              <table>
+                <thead>
+                  <tr><th>Versión</th><th>Fecha</th><th>Build</th><th>Tamaño</th><th>Enlace</th></tr>
+                </thead>
+                <tbody id="versions-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:52px">
+          <span class="kicker">Instalación</span>
+          <h2>Cómo instalar la APK</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Descarga el APK desde este sitio o desde GitHub Releases</h3>
+            <p>Usa siempre el enlace oficial. No descargues APK de terceros.</p>
+          </li>
+          <li>
+            <h3>Verifica la integridad del archivo (SHA-256)</h3>
+            <p>En Windows:</p>
+            <pre><code>Get-FileHash .\aurora-music-VERSION.apk -Algorithm SHA256</code></pre>
+            <p>En Linux/macOS:</p>
+            <pre><code>sha256sum aurora-music-VERSION.apk</code></pre>
+            <p>El hash debe coincidir exactamente con el publicado. Si no coincide: no instales.</p>
+          </li>
+          <li>
+            <h3>Permite la instalación de apps de origen desconocido</h3>
+            <p>En Android: Ajustes → Aplicaciones → instalador de la app de origen
+               desconocido → permitir <strong>solo</strong> para el gestor de archivos
+               o navegador que uses. El nombre varía según fabricante y versión de Android.</p>
+          </li>
+          <li>
+            <h3>Abre el APK y confirma la instalación</h3>
+            <p>Android mostrará la advertencia estándar de apps de origen desconocido;
+               continúa solo si el hash coincide.</p>
+          </li>
+          <li>
+            <h3>Actualiza cuando haya una beta nueva</h3>
+            <p>Instala la nueva APK por encima de la anterior (no hace falta desinstalar,
+               salvo que las notas de versión indiquen lo contrario).</p>
+          </li>
+        </ol>
+
+        <div class="alert" style="margin-top:32px">
+          <strong>Aviso:</strong> AURORA MUSIC se distribuye fuera de Google Play como
+          software de prueba. Puede fallar, perder datos o consumir más batería de lo
+          habitual. No lo uses como reproductor único durante la beta.
+          <a href="beta.html">Más información sobre el programa beta</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span data-year>2026</span> AURORA MUSIC · Todos los derechos reservados.</span>
+        <span><a data-link="releasesUrl" href="#">Lista completa de releases</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/releases.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
